@@ -102,6 +102,24 @@ Scan distributable code (skip local build/test artifacts and the release zip):
 wp plugin check delete-guard --exclude-directories=bin,tests,releases --exclude-files=.gitignore,.distignore
 ```
 
+### Nested repository
+
+This directory is its own Git repository and also lives inside the site repository. The site repository stores the plugin files as normal files. The plugin `.git` stays.
+
+The site `.gitignore` ignores this plugin's `.git/`, `.gitignore`, `.gitattributes`, `bin/`, `tests/`, and `releases/`.
+
+The first time the plugin files are not yet in the site index, add them from the site repository root like this. `git add` of this directory while `.git` is in place stores one gitlink (mode 160000) and does not store the file contents.
+
+```bash
+mv wordpress/wp-content/plugins/delete-guard/.git /tmp/delete-guard-dotgit
+git add -- wordpress/wp-content/plugins/delete-guard
+mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/delete-guard/.git
+```
+
+On Windows PowerShell, use `Move-Item` and `$env:TEMP\delete-guard-dotgit` instead of `mv` and `/tmp/delete-guard-dotgit`.
+
+Later commits of files already in the site index keep `.git` in place.
+
 ### License
 
 GPLv2 or later (WordPress plugin license). See `license.txt`.
@@ -199,6 +217,24 @@ php bin/build-zip.php
 ```bash
 wp plugin check delete-guard --exclude-directories=bin,tests,releases --exclude-files=.gitignore,.distignore
 ```
+
+### Вложенный репозиторий
+
+Эта папка — отдельный git-репозиторий и одновременно часть репозитория сайта. Репозиторий сайта хранит файлы плагина как обычные файлы. `.git` плагина остаётся.
+
+В `.gitignore` сайта игнорируются `.git/`, `.gitignore`, `.gitattributes`, `bin/`, `tests/` и `releases/` этого плагина.
+
+Первый раз, когда файлов ещё нет в индексе сайта, их добавляют из корня репозитория сайта так. `git add` этого каталога при лежащем на месте `.git` записывает одну ссылку (режим 160000) и не сохраняет содержимое файлов.
+
+```bash
+mv wordpress/wp-content/plugins/delete-guard/.git /tmp/delete-guard-dotgit
+git add -- wordpress/wp-content/plugins/delete-guard
+mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/delete-guard/.git
+```
+
+В Windows PowerShell вместо `mv` и `/tmp/delete-guard-dotgit` — `Move-Item` и `$env:TEMP\delete-guard-dotgit`.
+
+Следующие коммиты файлов, которые уже есть в индексе сайта, делают с `.git` на месте.
 
 ### Лицензия
 
