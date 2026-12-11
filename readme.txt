@@ -2,9 +2,9 @@
 Contributors: thalidzhokov
 Tags: delete, trash, security, audit log, permissions
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ Classic menus delete `nav_menu_item` posts. Configure that row, or leave it Off 
 
 == Changelog ==
 
+= 1.0.3 =
+* Tested up to WordPress 7.2
+
 = 1.0.2 =
 * Log source stores user roles (e.g. editor) instead of generic admin for wp-admin requests
 * Fix duplicate Settings saved notice on the settings screen
@@ -90,6 +93,9 @@ Classic menus delete `nav_menu_item` posts. Configure that row, or leave it Off 
 * Initial release: per post type modes, audit log, admin UI, RU/EN translations, functional tests.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Readme marks the plugin as tested with WordPress 7.2.
 
 = 1.0.2 =
 Log source shows roles; settings notice no longer duplicates; blocked deletes show a list notice.
