@@ -200,8 +200,11 @@ final class Admin {
 			}
 		}
 
-		uasort($post_types, static function ($a, $b): int {
-			return strcasecmp($a->labels->name ?? $a->name, $b->labels->name ?? $b->name);
+		uasort($post_types, function ($a, $b): int {
+			return strcasecmp(
+				$this->post_type_label($a->name, $a),
+				$this->post_type_label($b->name, $b)
+			);
 		});
 
 		echo '<p>' . esc_html__(
@@ -242,7 +245,7 @@ final class Admin {
 			$empty_disabled = $mode !== Settings::MODE_BLOCK_DELETE;
 
 			echo '<tr>';
-			echo '<td><strong>' . esc_html($object->labels->name ?? $post_type) . '</strong>';
+			echo '<td><strong>' . esc_html($this->post_type_label($post_type, $object)) . '</strong>';
 			echo '<br><code>' . esc_html($post_type) . '</code></td>';
 
 			echo '<td>';
@@ -407,6 +410,20 @@ final class Admin {
 			}
 			echo '</div></div>';
 		}
+	}
+
+	private function post_type_label(string $post_type, \WP_Post_Type $object): string {
+		$name = $object->labels->name ?? $post_type;
+		if (
+			$post_type === 'acf-field-group'
+			|| $post_type === 'acf-taxonomy'
+			|| $post_type === 'acf-post-type'
+			|| $post_type === 'acf-ui-options-page'
+		) {
+			return 'ACF ' . $name;
+		}
+
+		return $name;
 	}
 
 	/**

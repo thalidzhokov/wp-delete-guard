@@ -4,7 +4,7 @@ Tags: delete, trash, security, audit log, permissions
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ Classic menus delete `nav_menu_item` posts. Configure that row, or leave it Off 
 
 == Changelog ==
 
+= 1.0.4 =
+* Settings list prefixes ACF field groups, post types, taxonomies, and options pages with “ACF”
+
 = 1.0.3 =
 * Tested up to WordPress 7.2
 
@@ -93,6 +96,9 @@ Classic menus delete `nav_menu_item` posts. Configure that row, or leave it Off 
 * Initial release: per post type modes, audit log, admin UI, RU/EN translations, functional tests.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Settings labels for ACF field groups, post types, taxonomies, and options pages start with “ACF”.
 
 = 1.0.3 =
 Readme marks the plugin as tested with WordPress 7.2.
