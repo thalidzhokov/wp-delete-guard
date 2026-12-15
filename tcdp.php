@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Thalidzhokov Content Deletion Policies
- * Plugin URI: https://github.com/thalidzhokov/wp-delete-guard
+ * Plugin URI: https://github.com/thalidzhokov/wp-content-deletion-policies
  * Description: Per post type deletion policies: logging, trash blocking, and permanent delete protection.
  * Version: 1.0.5
  * Author: Albert Thalidzhokov
