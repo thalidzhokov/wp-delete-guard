@@ -1,10 +1,10 @@
-=== Delete Guard ===
+=== Thalidzhokov Content Deletion Policies ===
 Contributors: thalidzhokov
 Tags: delete, trash, security, audit log, permissions
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Per post type deletion policies: logging, trash blocking, and permanent delete p
 
 A must-have for administrators and site owners with a large team of editors and authors.
 
-Delete Guard lets you control how posts are trashed and permanently deleted, per post type.
+Thalidzhokov Content Deletion Policies lets you control how posts are trashed and permanently deleted, per post type.
 
 **Modes**
 
@@ -37,15 +37,13 @@ Delete Guard lets you control how posts are trashed and permanently deleted, per
 * In wp-admin, blocked trash/delete returns to the list with an error notice
 * Settings require the `manage_options` capability
 * Multisite: settings and log table are per site
-* English UI by default; Russian translation included (`ru_RU`)
-
-Settings: **Settings → Delete Guard**.
+Settings: **Settings → Thalidzhokov Content Deletion Policies**.
 
 == Installation ==
 
-1. Upload the `delete-guard` folder to `/wp-content/plugins/`
+1. Upload the `thalidzhokov-content-deletion-policies` folder to `/wp-content/plugins/`
 2. Activate the plugin through the **Plugins** screen
-3. Open **Settings → Delete Guard** and choose a mode per post type
+3. Open **Settings → Thalidzhokov Content Deletion Policies** and choose a mode per post type
 
 == Frequently Asked Questions ==
 
@@ -67,13 +65,18 @@ In the custom table `{prefix}delete_guard_log`. The **source** column stores use
 
 = What happens when trash is blocked for an editor? =
 
-In wp-admin the user is sent back to the post list with an error notice from Delete Guard (not the generic WordPress error screen).
+In wp-admin the user is sent back to the post list with an error notice from Thalidzhokov Content Deletion Policies (not the generic WordPress error screen).
 
 = Why did deleting a classic menu not appear under Navigation Menus? =
 
 Classic menus delete `nav_menu_item` posts. Configure that row, or leave it Off so it inherits the Navigation Menus (`wp_navigation`) mode.
 
 == Changelog ==
+
+= 1.0.5 =
+* Display name is Thalidzhokov Content Deletion Policies
+* Settings screen script is enqueued
+* Translation files are no longer included in the plugin package
 
 = 1.0.4 =
 * Settings list prefixes ACF field groups, post types, taxonomies, and options pages with “ACF”
@@ -96,6 +99,9 @@ Classic menus delete `nav_menu_item` posts. Configure that row, or leave it Off 
 * Initial release: per post type modes, audit log, admin UI, RU/EN translations, functional tests.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Display name updated. The settings screen script is loaded through WordPress. Translations are not bundled.
 
 = 1.0.4 =
 Settings labels for ACF field groups, post types, taxonomies, and options pages start with “ACF”.

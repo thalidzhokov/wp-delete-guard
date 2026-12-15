@@ -8,3 +8,7 @@ bin
 tests
 releases
 *.log
+languages/*.po
+languages/*.pot
+languages/*.mo
+languages/*.l10n.php

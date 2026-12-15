@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Albert Thalidzhokov
-# This file is distributed under the same license as the Delete Guard plugin.
+# This file is distributed under the same license as the Thalidzhokov Content Deletion Policies plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete Guard 1.0.4\n"
+"Project-Id-Version: Thalidzhokov Content Deletion Policies 1.0.5\n"
 "Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-delete-guard\n"
 "Language-Team: English\n"
 "Language: en_US\n"
@@ -10,11 +10,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: delete-guard\n"
+"X-Domain: thalidzhokov-content-deletion-policies\n"
 
 # Source language — strings are English in code. This file is a reference catalog.
 
-msgid "Delete Guard"
+msgid "Thalidzhokov Content Deletion Policies"
 msgstr ""
 
 msgid "Per post type deletion policies: logging, trash blocking, and permanent delete protection."
@@ -127,8 +127,8 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-msgid "Moving to Trash was blocked by Delete Guard."
+msgid "Moving to Trash was blocked by Thalidzhokov Content Deletion Policies."
 msgstr ""
 
-msgid "Permanent deletion was blocked by Delete Guard."
+msgid "Permanent deletion was blocked by Thalidzhokov Content Deletion Policies."
 msgstr ""

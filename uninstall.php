@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall Delete Guard.
+ * Uninstall Thalidzhokov Content Deletion Policies.
  *
  * @package Delete_Guard
  */

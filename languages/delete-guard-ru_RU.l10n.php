@@ -1,17 +1,17 @@
 <?php
 /**
- * Russian (ru_RU) translation for Delete Guard.
+ * Russian (ru_RU) translation for Thalidzhokov Content Deletion Policies.
  *
  * @package Delete_Guard
  */
 
 return [
-	'project-id-version' => 'Delete Guard 1.0.4',
+	'project-id-version' => 'Thalidzhokov Content Deletion Policies 1.0.5',
 	'language' => 'ru_RU',
 	'plural-forms' => 'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);',
-	'x-domain' => 'delete-guard',
+	'x-domain' => 'thalidzhokov-content-deletion-policies',
 	'messages' => [
-		'Delete Guard' => 'Delete Guard',
+		'Thalidzhokov Content Deletion Policies' => 'Thalidzhokov Content Deletion Policies',
 		'Per post type deletion policies: logging, trash blocking, and permanent delete protection.' => 'Политики удаления постов по типу: логирование, запрет корзины и полного удаления.',
 		'Settings saved.' => 'Настройки сохранены.',
 		'%d log entry deleted.' . "\0" . '%d log entries deleted.' =>
@@ -49,7 +49,7 @@ return [
 		'Restore' => 'Восстановление',
 		'System' => 'Система',
 		'(no title)' => '(без названия)',
-		'Moving to Trash was blocked by Delete Guard.' => 'Delete Guard запретил перемещение в корзину.',
-		'Permanent deletion was blocked by Delete Guard.' => 'Delete Guard запретил полное удаление.',
+		'Moving to Trash was blocked by Thalidzhokov Content Deletion Policies.' => 'Thalidzhokov Content Deletion Policies запретил перемещение в корзину.',
+		'Permanent deletion was blocked by Thalidzhokov Content Deletion Policies.' => 'Thalidzhokov Content Deletion Policies запретил полное удаление.',
 	],
 ];

@@ -3,7 +3,7 @@
  * CLI entry: php tests/run.php
  *
  * From Docker:
- *   docker compose exec -T php php /var/www/html/wp-content/plugins/delete-guard/tests/run.php
+ *   docker compose exec -T php php /var/www/html/wp-content/plugins/thalidzhokov-content-deletion-policies/tests/run.php
  *
  * @package Delete_Guard
  */

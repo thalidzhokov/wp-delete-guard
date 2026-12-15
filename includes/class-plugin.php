@@ -44,14 +44,6 @@ final class Plugin {
 	}
 
 	public function init(): void {
-		// Bundled translations (e.g. ru_RU); on wordpress.org language packs load automatically.
-		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
-		load_plugin_textdomain(
-			'delete-guard',
-			false,
-			dirname(plugin_basename(DELETE_GUARD_FILE)) . '/languages'
-		);
-
 		if ((string) get_option('delete_guard_db_version', '') !== DELETE_GUARD_VERSION) {
 			Logger::create_table();
 			update_option('delete_guard_db_version', DELETE_GUARD_VERSION, false);

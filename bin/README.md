@@ -30,14 +30,14 @@ php bin/build-zip.php --version=1.0.2
 Docker (project root):
 
 ```bash
-docker compose exec -T php php /var/www/html/wp-content/plugins/delete-guard/bin/build-zip.php
+docker compose exec -T php php /var/www/html/wp-content/plugins/thalidzhokov-content-deletion-policies/bin/build-zip.php
 ```
 
 #### Output
 
-`releases/delete-guard-{version}.zip`
+`releases/thalidzhokov-content-deletion-policies-{version}.zip`
 
-Inside the archive the root folder is `delete-guard/` (required for install / wordpress.org upload).
+Inside the archive the root folder is `thalidzhokov-content-deletion-policies/` (required for install / wordpress.org upload).
 
 Requires PHP with the `ZipArchive` extension.
 
@@ -69,13 +69,13 @@ php bin/build-zip.php --version=1.0.2
 Docker (корень проекта):
 
 ```bash
-docker compose exec -T php php /var/www/html/wp-content/plugins/delete-guard/bin/build-zip.php
+docker compose exec -T php php /var/www/html/wp-content/plugins/thalidzhokov-content-deletion-policies/bin/build-zip.php
 ```
 
 #### Результат
 
-`releases/delete-guard-{version}.zip`
+`releases/thalidzhokov-content-deletion-policies-{version}.zip`
 
-Внутри архива корень — папка `delete-guard/` (так нужно для установки и загрузки на wordpress.org).
+Внутри архива корень — папка `thalidzhokov-content-deletion-policies/` (так нужно для установки и загрузки на wordpress.org).
 
 Нужен PHP с расширением `ZipArchive`.

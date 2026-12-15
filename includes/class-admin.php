@@ -8,15 +8,31 @@ final class Admin {
 	private const MENU_SLUG = 'delete-guard';
 	private const NONCE_SETTINGS = 'delete_guard_settings';
 	private const NONCE_PURGE = 'delete_guard_purge';
+	private const SCRIPT_HANDLE = 'thalidzhokov-content-deletion-policies-admin';
 
 	public function init(): void {
 		add_action('admin_menu', [$this, 'register_menu']);
+		add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
 		add_action('admin_init', [$this, 'handle_post_actions']);
 		add_action('admin_notices', [$this, 'render_block_notice']);
 		add_filter('removable_query_args', [$this, 'removable_query_args']);
 		add_filter(
 			'plugin_action_links_' . plugin_basename(DELETE_GUARD_FILE),
 			[$this, 'plugin_action_links']
+		);
+	}
+
+	public function enqueue_assets(string $hook): void {
+		if ($hook !== 'settings_page_' . self::MENU_SLUG) {
+			return;
+		}
+
+		wp_enqueue_script(
+			self::SCRIPT_HANDLE,
+			plugins_url('assets/admin.js', DELETE_GUARD_FILE),
+			[],
+			DELETE_GUARD_VERSION,
+			true
 		);
 	}
 
@@ -39,9 +55,9 @@ final class Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$action = sanitize_key(wp_unslash((string) $_GET['delete_guard_blocked']));
 		if ($action === Logger::ACTION_DELETE) {
-			$message = __('Permanent deletion was blocked by Delete Guard.', 'delete-guard');
+			$message = __('Permanent deletion was blocked by Thalidzhokov Content Deletion Policies.', 'thalidzhokov-content-deletion-policies');
 		} elseif ($action === Logger::ACTION_TRASH) {
-			$message = __('Moving to Trash was blocked by Delete Guard.', 'delete-guard');
+			$message = __('Moving to Trash was blocked by Thalidzhokov Content Deletion Policies.', 'thalidzhokov-content-deletion-policies');
 		} else {
 			return;
 		}
@@ -65,7 +81,7 @@ final class Admin {
 		$settings = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url($url),
-			esc_html__('Settings', 'delete-guard')
+			esc_html__('Settings', 'thalidzhokov-content-deletion-policies')
 		);
 
 		return array_merge(['settings' => $settings], $links);
@@ -73,8 +89,8 @@ final class Admin {
 
 	public function register_menu(): void {
 		add_options_page(
-			__('Delete Guard', 'delete-guard'),
-			__('Delete Guard', 'delete-guard'),
+			__('Thalidzhokov Content Deletion Policies', 'thalidzhokov-content-deletion-policies'),
+			__('Thalidzhokov Content Deletion Policies', 'thalidzhokov-content-deletion-policies'),
 			'manage_options',
 			self::MENU_SLUG,
 			[$this, 'render_page']
@@ -146,11 +162,11 @@ final class Admin {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__('Delete Guard', 'delete-guard') . '</h1>';
+		echo '<h1>' . esc_html__('Thalidzhokov Content Deletion Policies', 'thalidzhokov-content-deletion-policies') . '</h1>';
 
 		if ($updated) {
 			echo '<div class="notice notice-success is-dismissible"><p>'
-				. esc_html__('Settings saved.', 'delete-guard')
+				. esc_html__('Settings saved.', 'thalidzhokov-content-deletion-policies')
 				. '</p></div>';
 		}
 		if ($purged !== null) {
@@ -158,7 +174,7 @@ final class Admin {
 			echo esc_html(
 				sprintf(
 					/* translators: %d: number of deleted log rows */
-					_n('%d log entry deleted.', '%d log entries deleted.', $purged, 'delete-guard'),
+					_n('%d log entry deleted.', '%d log entries deleted.', $purged, 'thalidzhokov-content-deletion-policies'),
 					$purged
 				)
 			);
@@ -171,13 +187,13 @@ final class Admin {
 			'<a href="%s" class="nav-tab %s">%s</a>',
 			esc_url(add_query_arg('tab', 'settings', $base)),
 			$tab === 'settings' ? 'nav-tab-active' : '',
-			esc_html__('Settings', 'delete-guard')
+			esc_html__('Settings', 'thalidzhokov-content-deletion-policies')
 		);
 		printf(
 			'<a href="%s" class="nav-tab %s">%s</a>',
 			esc_url(add_query_arg('tab', 'log', $base)),
 			$tab === 'log' ? 'nav-tab-active' : '',
-			esc_html__('Log', 'delete-guard')
+			esc_html__('Log', 'thalidzhokov-content-deletion-policies')
 		);
 		echo '</nav>';
 
@@ -209,16 +225,16 @@ final class Admin {
 
 		echo '<p>' . esc_html__(
 			'New post types are off by default. Administrators and super admins can delete even when a mode blocks it; those actions are still logged.',
-			'delete-guard'
+			'thalidzhokov-content-deletion-policies'
 		) . '</p>';
 		echo '<p>' . esc_html__(
 			'Navigation Menus (wp_navigation) are block-theme menus. Classic Appearance → Menus use Navigation Menu items (nav_menu_item); if that row is Off, it follows the Navigation Menus mode.',
-			'delete-guard'
+			'thalidzhokov-content-deletion-policies'
 		) . '</p>';
 		echo '<p>' . wp_kses(
 			sprintf(
 				/* translators: %s: EMPTY_TRASH_DAYS value */
-				__('Current <code>EMPTY_TRASH_DAYS</code>: <strong>%s</strong>.', 'delete-guard'),
+				__('Current <code>EMPTY_TRASH_DAYS</code>: <strong>%s</strong>.', 'thalidzhokov-content-deletion-policies'),
 				esc_html((string) EMPTY_TRASH_DAYS)
 			),
 			[
@@ -233,9 +249,9 @@ final class Admin {
 
 		echo '<table class="widefat striped">';
 		echo '<thead><tr>';
-		echo '<th>' . esc_html__('Post type', 'delete-guard') . '</th>';
-		echo '<th>' . esc_html__('Mode', 'delete-guard') . '</th>';
-		echo '<th>' . esc_html__('Allow EMPTY_TRASH_DAYS cleanup', 'delete-guard') . '</th>';
+		echo '<th>' . esc_html__('Post type', 'thalidzhokov-content-deletion-policies') . '</th>';
+		echo '<th>' . esc_html__('Mode', 'thalidzhokov-content-deletion-policies') . '</th>';
+		echo '<th>' . esc_html__('Allow EMPTY_TRASH_DAYS cleanup', 'thalidzhokov-content-deletion-policies') . '</th>';
 		echo '</tr></thead><tbody>';
 
 		foreach ($post_types as $post_type => $object) {
@@ -266,33 +282,15 @@ final class Admin {
 				esc_attr($post_type),
 				checked($allow_empty, true, false),
 				$empty_disabled ? ' disabled' : '',
-				esc_html__('Via cron', 'delete-guard')
+				esc_html__('Via cron', 'thalidzhokov-content-deletion-policies')
 			);
 			echo '</td>';
 			echo '</tr>';
 		}
 
 		echo '</tbody></table>';
-		submit_button(__('Save settings', 'delete-guard'));
+		submit_button(__('Save settings', 'thalidzhokov-content-deletion-policies'));
 		echo '</form>';
-
-		echo '<script>
-		(function () {
-			function syncRow(select) {
-				var row = select.closest("tr");
-				if (!row) return;
-				var cb = row.querySelector("input[type=checkbox]");
-				if (!cb) return;
-				var enable = select.value === "block_delete";
-				cb.disabled = !enable;
-				if (!enable) cb.checked = false;
-			}
-			document.querySelectorAll(".delete-guard-mode").forEach(function (el) {
-				el.addEventListener("change", function () { syncRow(el); });
-				syncRow(el);
-			});
-		})();
-		</script>';
 	}
 
 	private function render_log_tab(): void {
@@ -326,48 +324,45 @@ final class Admin {
 		echo '<input type="hidden" name="page" value="' . esc_attr(self::MENU_SLUG) . '" />';
 		echo '<input type="hidden" name="tab" value="log" />';
 
-		echo '<p><label>' . esc_html__('Status', 'delete-guard') . '<br><select name="status">';
-		echo '<option value="">' . esc_html__('All', 'delete-guard') . '</option>';
+		echo '<p><label>' . esc_html__('Status', 'thalidzhokov-content-deletion-policies') . '<br><select name="status">';
+		echo '<option value="">' . esc_html__('All', 'thalidzhokov-content-deletion-policies') . '</option>';
 		foreach ($this->status_labels() as $value => $label) {
 			printf('<option value="%s"%s>%s</option>', esc_attr($value), selected($status, $value, false), esc_html($label));
 		}
 		echo '</select></label></p>';
 
-		echo '<p><label>' . esc_html__('Action', 'delete-guard') . '<br><select name="log_action">';
-		echo '<option value="">' . esc_html__('All', 'delete-guard') . '</option>';
+		echo '<p><label>' . esc_html__('Action', 'thalidzhokov-content-deletion-policies') . '<br><select name="log_action">';
+		echo '<option value="">' . esc_html__('All', 'thalidzhokov-content-deletion-policies') . '</option>';
 		foreach ($this->action_labels() as $value => $label) {
 			printf('<option value="%s"%s>%s</option>', esc_attr($value), selected($action, $value, false), esc_html($label));
 		}
 		echo '</select></label></p>';
 
-		echo '<p><label>' . esc_html__('Type', 'delete-guard') . '<br><input type="text" name="post_type" value="'
+		echo '<p><label>' . esc_html__('Type', 'thalidzhokov-content-deletion-policies') . '<br><input type="text" name="post_type" value="'
 			. esc_attr($post_type) . '" placeholder="page" /></label></p>';
-		echo '<p><button class="button">' . esc_html__('Filter', 'delete-guard') . '</button></p>';
+		echo '<p><button class="button">' . esc_html__('Filter', 'thalidzhokov-content-deletion-policies') . '</button></p>';
 		echo '</form>';
 
-		$confirm = wp_json_encode(
-			__('Delete log entries older than 30 days?', 'delete-guard'),
-			JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
-		);
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON_HEX_* encoded for JavaScript confirm().
-		echo '<form method="post" style="margin-bottom:16px" onsubmit="return confirm(' . $confirm . ');">';
+		echo '<form method="post" id="thalidzhokov-cdp-purge" style="margin-bottom:16px" data-confirm="'
+			. esc_attr__('Delete log entries older than 30 days?', 'thalidzhokov-content-deletion-policies')
+			. '">';
 		wp_nonce_field(self::NONCE_PURGE);
 		echo '<input type="hidden" name="delete_guard_action" value="purge_logs" />';
-		submit_button(__('Delete logs older than 30 days', 'delete-guard'), 'secondary', 'submit', false);
+		submit_button(__('Delete logs older than 30 days', 'thalidzhokov-content-deletion-policies'), 'secondary', 'submit', false);
 		echo '</form>';
 
 		echo '<table class="widefat striped">';
 		echo '<thead><tr>';
-		echo '<th>' . esc_html__('Date', 'delete-guard') . '</th>';
-		echo '<th>' . esc_html__('Status', 'delete-guard') . '</th>';
-		echo '<th>' . esc_html__('Action', 'delete-guard') . '</th>';
-		echo '<th>' . esc_html__('User', 'delete-guard') . '</th>';
-		echo '<th>' . esc_html__('Source', 'delete-guard') . '</th>';
-		echo '<th>' . esc_html__('Post', 'delete-guard') . '</th>';
+		echo '<th>' . esc_html__('Date', 'thalidzhokov-content-deletion-policies') . '</th>';
+		echo '<th>' . esc_html__('Status', 'thalidzhokov-content-deletion-policies') . '</th>';
+		echo '<th>' . esc_html__('Action', 'thalidzhokov-content-deletion-policies') . '</th>';
+		echo '<th>' . esc_html__('User', 'thalidzhokov-content-deletion-policies') . '</th>';
+		echo '<th>' . esc_html__('Source', 'thalidzhokov-content-deletion-policies') . '</th>';
+		echo '<th>' . esc_html__('Post', 'thalidzhokov-content-deletion-policies') . '</th>';
 		echo '</tr></thead><tbody>';
 
 		if (!$result['items']) {
-			echo '<tr><td colspan="6">' . esc_html__('No entries.', 'delete-guard') . '</td></tr>';
+			echo '<tr><td colspan="6">' . esc_html__('No entries.', 'thalidzhokov-content-deletion-policies') . '</td></tr>';
 		}
 
 		$post_kses = [
@@ -431,10 +426,10 @@ final class Admin {
 	 */
 	private function mode_labels(): array {
 		return [
-			Settings::MODE_OFF => __('Off', 'delete-guard'),
-			Settings::MODE_LOG => __('Log only', 'delete-guard'),
-			Settings::MODE_BLOCK_DELETE => __('Block permanent delete', 'delete-guard'),
-			Settings::MODE_BLOCK_TRASH => __('Block trash', 'delete-guard'),
+			Settings::MODE_OFF => __('Off', 'thalidzhokov-content-deletion-policies'),
+			Settings::MODE_LOG => __('Log only', 'thalidzhokov-content-deletion-policies'),
+			Settings::MODE_BLOCK_DELETE => __('Block permanent delete', 'thalidzhokov-content-deletion-policies'),
+			Settings::MODE_BLOCK_TRASH => __('Block trash', 'thalidzhokov-content-deletion-policies'),
 		];
 	}
 
@@ -443,8 +438,8 @@ final class Admin {
 	 */
 	private function status_labels(): array {
 		return [
-			Logger::STATUS_ALLOWED => __('Allowed', 'delete-guard'),
-			Logger::STATUS_DENIED => __('Denied', 'delete-guard'),
+			Logger::STATUS_ALLOWED => __('Allowed', 'thalidzhokov-content-deletion-policies'),
+			Logger::STATUS_DENIED => __('Denied', 'thalidzhokov-content-deletion-policies'),
 		];
 	}
 
@@ -453,15 +448,15 @@ final class Admin {
 	 */
 	private function action_labels(): array {
 		return [
-			Logger::ACTION_TRASH => __('Move to trash', 'delete-guard'),
-			Logger::ACTION_DELETE => __('Permanent delete', 'delete-guard'),
-			Logger::ACTION_RESTORE => __('Restore', 'delete-guard'),
+			Logger::ACTION_TRASH => __('Move to trash', 'thalidzhokov-content-deletion-policies'),
+			Logger::ACTION_DELETE => __('Permanent delete', 'thalidzhokov-content-deletion-policies'),
+			Logger::ACTION_RESTORE => __('Restore', 'thalidzhokov-content-deletion-policies'),
 		];
 	}
 
 	private function format_user(int $user_id): string {
 		if ($user_id <= 0) {
-			return __('System', 'delete-guard');
+			return __('System', 'thalidzhokov-content-deletion-policies');
 		}
 		$user = get_userdata($user_id);
 		if (!$user) {
@@ -472,7 +467,7 @@ final class Admin {
 	}
 
 	private function format_post_link(int $post_id, string $post_type, string $title): string {
-		$label = $title !== '' ? $title : __('(no title)', 'delete-guard');
+		$label = $title !== '' ? $title : __('(no title)', 'thalidzhokov-content-deletion-policies');
 		$meta = sprintf('#%d [%s]', $post_id, $post_type !== '' ? $post_type : '?');
 
 		$existing = $post_id > 0 ? get_post($post_id) : null;

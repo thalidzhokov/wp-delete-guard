@@ -1,4 +1,4 @@
-# Delete Guard — functional tests
+# Thalidzhokov Content Deletion Policies — functional tests
 
 [English](#english) · [Русский](#русский)
 
@@ -13,16 +13,16 @@ Functional tests run against a live WordPress install: settings, access policy, 
 From the project root (Docker):
 
 ```bash
-docker compose exec -T php php /var/www/html/wp-content/plugins/delete-guard/tests/run.php
+docker compose exec -T php php /var/www/html/wp-content/plugins/thalidzhokov-content-deletion-policies/tests/run.php
 ```
 
 Or inside the PHP container / host, with WordPress root as cwd:
 
 ```bash
-php wp-content/plugins/delete-guard/tests/run.php
+php wp-content/plugins/thalidzhokov-content-deletion-policies/tests/run.php
 ```
 
-Requirements: running stack, active `delete-guard` plugin, database access.
+Requirements: running stack, active `thalidzhokov-content-deletion-policies` plugin, database access.
 
 Exit code: `0` — all passed, `1` — failures.
 
@@ -100,16 +100,16 @@ Why: audit must survive hard delete and feed the Log screen.
 Из корня проекта (Docker):
 
 ```bash
-docker compose exec -T php php /var/www/html/wp-content/plugins/delete-guard/tests/run.php
+docker compose exec -T php php /var/www/html/wp-content/plugins/thalidzhokov-content-deletion-policies/tests/run.php
 ```
 
 Или из контейнера PHP / хоста, если текущая директория — корень WordPress:
 
 ```bash
-php wp-content/plugins/delete-guard/tests/run.php
+php wp-content/plugins/thalidzhokov-content-deletion-policies/tests/run.php
 ```
 
-Нужны: поднятый стек, активный плагин `delete-guard`, доступ к БД сайта.
+Нужны: поднятый стек, активный плагин `thalidzhokov-content-deletion-policies`, доступ к БД сайта.
 
 Код выхода: `0` — все тесты зелёные, `1` — есть ошибки.
 

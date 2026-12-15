@@ -1,13 +1,12 @@
 <?php
 /**
- * Plugin Name: Delete Guard
+ * Plugin Name: Thalidzhokov Content Deletion Policies
  * Plugin URI: https://github.com/thalidzhokov/wp-delete-guard
  * Description: Per post type deletion policies: logging, trash blocking, and permanent delete protection.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: Albert Thalidzhokov
  * Author URI: https://thalidzhokov.ru
- * Text Domain: delete-guard
- * Domain Path: /languages
+ * Text Domain: thalidzhokov-content-deletion-policies
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * License: GPLv2 or later
@@ -16,7 +15,7 @@
 
 defined('ABSPATH') || exit;
 
-define('DELETE_GUARD_VERSION', '1.0.4');
+define('DELETE_GUARD_VERSION', '1.0.5');
 define('DELETE_GUARD_FILE', __FILE__);
 define('DELETE_GUARD_DIR', plugin_dir_path(__FILE__));
 define('DELETE_GUARD_URL', plugin_dir_url(__FILE__));

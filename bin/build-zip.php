@@ -7,7 +7,7 @@
  *   php bin/build-zip.php --version=1.0.2
  *
  * From Docker (project root):
- *   docker compose exec -T php php /var/www/html/wp-content/plugins/delete-guard/bin/build-zip.php
+ *   docker compose exec -T php php /var/www/html/wp-content/plugins/thalidzhokov-content-deletion-policies/bin/build-zip.php
  *
  * @package Delete_Guard
  */
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- script-local CLI variables.
 
 $delete_guard_plugin_root = dirname( __DIR__ );
-$delete_guard_plugin_slug = 'delete-guard';
+$delete_guard_plugin_slug = 'thalidzhokov-content-deletion-policies';
 
 $delete_guard_version = null;
 foreach ( $argv as $delete_guard_arg ) {
@@ -106,6 +106,10 @@ foreach ( $delete_guard_iterator as $delete_guard_file ) {
 
 	$delete_guard_base = basename( $delete_guard_relative );
 	if ( isset( $delete_guard_exclude_file_names[ $delete_guard_base ] ) ) {
+		continue;
+	}
+
+	if ( preg_match( '/\.(po|pot|mo|l10n\.php)$/', $delete_guard_relative ) ) {
 		continue;
 	}
 

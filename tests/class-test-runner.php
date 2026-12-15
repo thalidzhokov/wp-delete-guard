@@ -16,11 +16,11 @@ final class Test_Runner {
 		$passed = 0;
 		$failed = 0;
 
-		echo esc_html( "Delete Guard functional tests\n" );
+		echo esc_html( "Thalidzhokov Content Deletion Policies functional tests\n" );
 		echo esc_html( str_repeat( '=', 40 ) . "\n" );
 
 		if ( ! class_exists( \Delete_Guard\Plugin::class ) ) {
-			echo esc_html( "FAIL: plugin classes not loaded. Is delete-guard active?\n" );
+			echo esc_html( "FAIL: plugin classes not loaded. Is thalidzhokov-content-deletion-policies active?\n" );
 			return 1;
 		}
 

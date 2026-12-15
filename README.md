@@ -1,4 +1,4 @@
-# Delete Guard
+# Thalidzhokov Content Deletion Policies
 
 WordPress plugin: per post type deletion policies — logging, trash blocking, and permanent delete protection.
 
@@ -24,8 +24,8 @@ A must-have for administrators and site owners with a large team of editors and 
 - In wp-admin, a blocked trash/delete returns to the list with an error notice (not a blank `wp_die` screen)
 - Settings: users with `manage_options` only (typically administrators)
 - Multisite: settings and log table are per site
-- UI: Settings → Delete Guard (Settings + Log tabs)
-- Languages: English (default), Russian (`ru_RU`)
+- UI: Settings → Thalidzhokov Content Deletion Policies (Settings + Log tabs)
+- Languages: English by default. Other locales come from translate.wordpress.org
 
 ### Modes
 
@@ -44,14 +44,14 @@ New post types default to **Off**.
 
 ### Installation
 
-1. Copy the plugin to `wp-content/plugins/delete-guard`
-2. Activate **Delete Guard**
-3. Open **Settings → Delete Guard** and configure modes
+1. Copy the plugin to `wp-content/plugins/thalidzhokov-content-deletion-policies`
+2. Activate **Thalidzhokov Content Deletion Policies**
+3. Open **Settings → Thalidzhokov Content Deletion Policies** and configure modes
 
 Or clone:
 
 ```bash
-git clone https://github.com/thalidzhokov/wp-delete-guard.git wp-content/plugins/delete-guard
+git clone https://github.com/thalidzhokov/wp-delete-guard.git wp-content/plugins/thalidzhokov-content-deletion-policies
 ```
 
 ### Enforcement
@@ -79,7 +79,7 @@ Logs are kept indefinitely. The Log tab has a button to delete entries older tha
 See [tests/README.md](tests/README.md).
 
 ```bash
-php wp-content/plugins/delete-guard/tests/run.php
+php wp-content/plugins/thalidzhokov-content-deletion-policies/tests/run.php
 ```
 
 ### Release zip
@@ -90,7 +90,7 @@ Build a WordPress.org-ready archive (no `.git`, no `tests/`, no `bin/`):
 php bin/build-zip.php
 ```
 
-Output: `releases/delete-guard-{version}.zip` (folder root inside the zip is `delete-guard/`).
+Output: `releases/thalidzhokov-content-deletion-policies-{version}.zip` (folder root inside the zip is `thalidzhokov-content-deletion-policies/`).
 
 Upload that zip on https://wordpress.org/plugins/developers/add/
 
@@ -99,7 +99,7 @@ Upload that zip on https://wordpress.org/plugins/developers/add/
 Scan distributable code (skip local build/test artifacts and the release zip):
 
 ```bash
-wp plugin check delete-guard --exclude-directories=bin,tests,releases --exclude-files=.gitignore,.distignore
+wp plugin check thalidzhokov-content-deletion-policies --exclude-directories=bin,tests,releases --exclude-files=.gitignore,.distignore
 ```
 
 ### Nested repository
@@ -111,9 +111,9 @@ The site `.gitignore` ignores this plugin's `.git/`, `.gitignore`, `.gitattribut
 The first time the plugin files are not yet in the site index, add them from the site repository root like this. `git add` of this directory while `.git` is in place stores one gitlink (mode 160000) and does not store the file contents.
 
 ```bash
-mv wordpress/wp-content/plugins/delete-guard/.git /tmp/delete-guard-dotgit
-git add -- wordpress/wp-content/plugins/delete-guard
-mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/delete-guard/.git
+mv wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git /tmp/delete-guard-dotgit
+git add -- wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies
+mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git
 ```
 
 On Windows PowerShell, use `Move-Item` and `$env:TEMP\delete-guard-dotgit` instead of `mv` and `/tmp/delete-guard-dotgit`.
@@ -140,8 +140,8 @@ Must-have для администраторов и владельцев сайт
 - В админке при блокировке — возврат к списку с error-notice (не отдельная страница `wp_die`)
 - Настройки: только с правом `manage_options` (обычно администраторы)
 - Multisite: настройки и таблица лога — на каждый сайт
-- UI: Настройки → Delete Guard (вкладки «Настройки» и «Лог»)
-- Языки: английский (по умолчанию), русский (`ru_RU`)
+- UI: Настройки → Thalidzhokov Content Deletion Policies (вкладки «Настройки» и «Лог»)
+- Языки: английский по умолчанию. Остальные локали — с translate.wordpress.org
 
 ### Режимы
 
@@ -160,14 +160,14 @@ Must-have для администраторов и владельцев сайт
 
 ### Установка
 
-1. Скопировать плагин в `wp-content/plugins/delete-guard`
-2. Активировать **Delete Guard**
-3. Открыть **Настройки → Delete Guard** и задать режимы
+1. Скопировать плагин в `wp-content/plugins/thalidzhokov-content-deletion-policies`
+2. Активировать **Thalidzhokov Content Deletion Policies**
+3. Открыть **Настройки → Thalidzhokov Content Deletion Policies** и задать режимы
 
 Или клон:
 
 ```bash
-git clone https://github.com/thalidzhokov/wp-delete-guard.git wp-content/plugins/delete-guard
+git clone https://github.com/thalidzhokov/wp-delete-guard.git wp-content/plugins/thalidzhokov-content-deletion-policies
 ```
 
 ### Как блокируется
@@ -195,7 +195,7 @@ git clone https://github.com/thalidzhokov/wp-delete-guard.git wp-content/plugins
 См. [tests/README.md](tests/README.md).
 
 ```bash
-php wp-content/plugins/delete-guard/tests/run.php
+php wp-content/plugins/thalidzhokov-content-deletion-policies/tests/run.php
 ```
 
 ### Релизный zip
@@ -206,7 +206,7 @@ php wp-content/plugins/delete-guard/tests/run.php
 php bin/build-zip.php
 ```
 
-Результат: `releases/delete-guard-{version}.zip` (внутри корень папки `delete-guard/`).
+Результат: `releases/thalidzhokov-content-deletion-policies-{version}.zip` (внутри корень папки `thalidzhokov-content-deletion-policies/`).
 
 Этот zip загружают на https://ru.wordpress.org/plugins/developers/add/
 
@@ -215,7 +215,7 @@ php bin/build-zip.php
 Проверка дистрибутивного кода (без локальных bin/tests и zip):
 
 ```bash
-wp plugin check delete-guard --exclude-directories=bin,tests,releases --exclude-files=.gitignore,.distignore
+wp plugin check thalidzhokov-content-deletion-policies --exclude-directories=bin,tests,releases --exclude-files=.gitignore,.distignore
 ```
 
 ### Вложенный репозиторий
@@ -227,9 +227,9 @@ wp plugin check delete-guard --exclude-directories=bin,tests,releases --exclude-
 Первый раз, когда файлов ещё нет в индексе сайта, их добавляют из корня репозитория сайта так. `git add` этого каталога при лежащем на месте `.git` записывает одну ссылку (режим 160000) и не сохраняет содержимое файлов.
 
 ```bash
-mv wordpress/wp-content/plugins/delete-guard/.git /tmp/delete-guard-dotgit
-git add -- wordpress/wp-content/plugins/delete-guard
-mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/delete-guard/.git
+mv wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git /tmp/delete-guard-dotgit
+git add -- wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies
+mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git
 ```
 
 В Windows PowerShell вместо `mv` и `/tmp/delete-guard-dotgit` — `Move-Item` и `$env:TEMP\delete-guard-dotgit`.
