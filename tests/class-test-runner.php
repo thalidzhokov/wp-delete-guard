@@ -1,6 +1,6 @@
 <?php
 
-namespace Delete_Guard\Tests;
+namespace TCDP\Tests;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ final class Test_Runner {
 		echo esc_html( "Thalidzhokov Content Deletion Policies functional tests\n" );
 		echo esc_html( str_repeat( '=', 40 ) . "\n" );
 
-		if ( ! class_exists( \Delete_Guard\Plugin::class ) ) {
+		if ( ! class_exists( \TCDP\Plugin::class ) ) {
 			echo esc_html( "FAIL: plugin classes not loaded. Is thalidzhokov-content-deletion-policies active?\n" );
 			return 1;
 		}

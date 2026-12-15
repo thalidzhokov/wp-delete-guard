@@ -2,7 +2,7 @@
 /**
  * Uninstall Thalidzhokov Content Deletion Policies.
  *
- * @package Delete_Guard
+ * @package TCDP
  */
 
 defined('WP_UNINSTALL_PLUGIN') || exit;
@@ -10,7 +10,7 @@ defined('WP_UNINSTALL_PLUGIN') || exit;
 /**
  * Remove plugin data for the current site.
  */
-function delete_guard_uninstall_site(): void {
+function tcdp_uninstall_site(): void {
 	global $wpdb;
 
 	delete_option('tcdp_settings');
@@ -22,12 +22,12 @@ function delete_guard_uninstall_site(): void {
 }
 
 if (is_multisite()) {
-	$delete_guard_site_ids = get_sites(['fields' => 'ids', 'number' => 0]);
-	foreach ($delete_guard_site_ids as $delete_guard_site_id) {
-		switch_to_blog((int) $delete_guard_site_id);
-		delete_guard_uninstall_site();
+	$tcdp_site_ids = get_sites(['fields' => 'ids', 'number' => 0]);
+	foreach ($tcdp_site_ids as $tcdp_site_id) {
+		switch_to_blog((int) $tcdp_site_id);
+		tcdp_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	delete_guard_uninstall_site();
+	tcdp_uninstall_site();
 }

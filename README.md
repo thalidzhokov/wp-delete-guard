@@ -2,7 +2,7 @@
 
 WordPress plugin: per post type deletion policies — logging, trash blocking, and permanent delete protection.
 
-**Repository:** https://github.com/thalidzhokov/wp-delete-guard  
+**Repository:** https://github.com/thalidzhokov/wp-content-deletion-policies  
 **Author:** Albert Thalidzhokov  
 **Requires:** WordPress 6.0+, PHP 8.0+
 
@@ -51,7 +51,7 @@ New post types default to **Off**.
 Or clone:
 
 ```bash
-git clone https://github.com/thalidzhokov/wp-delete-guard.git wp-content/plugins/thalidzhokov-content-deletion-policies
+git clone https://github.com/thalidzhokov/wp-content-deletion-policies.git wp-content/plugins/thalidzhokov-content-deletion-policies
 ```
 
 ### Enforcement
@@ -111,12 +111,12 @@ The site `.gitignore` ignores this plugin's `.git/`, `.gitignore`, `.gitattribut
 The first time the plugin files are not yet in the site index, add them from the site repository root like this. `git add` of this directory while `.git` is in place stores one gitlink (mode 160000) and does not store the file contents.
 
 ```bash
-mv wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git /tmp/delete-guard-dotgit
+mv wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git /tmp/tcdp-dotgit
 git add -- wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies
-mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git
+mv /tmp/tcdp-dotgit wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git
 ```
 
-On Windows PowerShell, use `Move-Item` and `$env:TEMP\delete-guard-dotgit` instead of `mv` and `/tmp/delete-guard-dotgit`.
+On Windows PowerShell, use `Move-Item` and `$env:TEMP\tcdp-dotgit` instead of `mv` and `/tmp/tcdp-dotgit`.
 
 Later commits of files already in the site index keep `.git` in place.
 
@@ -167,7 +167,7 @@ Must-have для администраторов и владельцев сайт
 Или клон:
 
 ```bash
-git clone https://github.com/thalidzhokov/wp-delete-guard.git wp-content/plugins/thalidzhokov-content-deletion-policies
+git clone https://github.com/thalidzhokov/wp-content-deletion-policies.git wp-content/plugins/thalidzhokov-content-deletion-policies
 ```
 
 ### Как блокируется
@@ -227,12 +227,12 @@ wp plugin check thalidzhokov-content-deletion-policies --exclude-directories=bin
 Первый раз, когда файлов ещё нет в индексе сайта, их добавляют из корня репозитория сайта так. `git add` этого каталога при лежащем на месте `.git` записывает одну ссылку (режим 160000) и не сохраняет содержимое файлов.
 
 ```bash
-mv wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git /tmp/delete-guard-dotgit
+mv wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git /tmp/tcdp-dotgit
 git add -- wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies
-mv /tmp/delete-guard-dotgit wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git
+mv /tmp/tcdp-dotgit wordpress/wp-content/plugins/thalidzhokov-content-deletion-policies/.git
 ```
 
-В Windows PowerShell вместо `mv` и `/tmp/delete-guard-dotgit` — `Move-Item` и `$env:TEMP\delete-guard-dotgit`.
+В Windows PowerShell вместо `mv` и `/tmp/tcdp-dotgit` — `Move-Item` и `$env:TEMP\tcdp-dotgit`.
 
 Следующие коммиты файлов, которые уже есть в индексе сайта, делают с `.git` на месте.
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Delete_Guard\Tests;
+namespace TCDP\Tests;
 
 defined('ABSPATH') || exit;
 
@@ -25,9 +25,9 @@ abstract class Test_Case {
 		$this->failures = [];
 		$this->created_post_ids = [];
 		$this->created_user_ids = [];
-		$this->settings_backup = get_option(\Delete_Guard\Settings::OPTION_KEY, null);
-		\Delete_Guard\Logger::create_table();
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		$this->settings_backup = get_option(\TCDP\Settings::OPTION_KEY, null);
+		\TCDP\Logger::create_table();
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 		wp_set_current_user(0);
 		remove_all_filters('wp_doing_cron');
 	}
@@ -47,14 +47,14 @@ abstract class Test_Case {
 		}
 
 		if ($this->settings_backup === null || $this->settings_backup === false) {
-			delete_option(\Delete_Guard\Settings::OPTION_KEY);
+			delete_option(\TCDP\Settings::OPTION_KEY);
 		} else {
-			update_option(\Delete_Guard\Settings::OPTION_KEY, $this->settings_backup, false);
+			update_option(\TCDP\Settings::OPTION_KEY, $this->settings_backup, false);
 		}
 
 		wp_set_current_user(0);
 		remove_all_filters('wp_doing_cron');
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 	}
 
 	/**
@@ -96,7 +96,7 @@ abstract class Test_Case {
 	 * @param array{mode: string, allow_empty_trash_days?: bool} $row
 	 */
 	protected function set_page_mode(string $mode, bool $allow_empty = false): void {
-		\Delete_Guard\Settings::save([
+		\TCDP\Settings::save([
 			'page' => [
 				'mode' => $mode,
 				'allow_empty_trash_days' => $allow_empty,
@@ -109,7 +109,7 @@ abstract class Test_Case {
 			'post_title' => $title . ' ' . wp_generate_password(6, false),
 			'post_status' => 'publish',
 			'post_type' => 'page',
-			'post_content' => 'delete-guard test',
+			'post_content' => 'tcdp test',
 		], true);
 
 		if (is_wp_error($post_id)) {
@@ -141,7 +141,7 @@ abstract class Test_Case {
 
 	protected function as_user(int $user_id): void {
 		wp_set_current_user($user_id);
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 	}
 
 	protected function simulate_cron(bool $enabled = true): void {
@@ -171,8 +171,8 @@ abstract class Test_Case {
 	protected function clear_logs_for_post(int $post_id): void {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test helper cleanup.
-		$wpdb->delete(\Delete_Guard\Logger::table_name(), ['post_id' => $post_id], ['%d']);
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		$wpdb->delete(\TCDP\Logger::table_name(), ['post_id' => $post_id], ['%d']);
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 	}
 
 	protected function find_log(int $post_id, string $action, string $status): ?object {

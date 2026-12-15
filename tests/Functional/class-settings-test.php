@@ -1,9 +1,9 @@
 <?php
 
-namespace Delete_Guard\Tests\Functional;
+namespace TCDP\Tests\Functional;
 
-use Delete_Guard\Settings;
-use Delete_Guard\Tests\Test_Case;
+use TCDP\Settings;
+use TCDP\Tests\Test_Case;
 
 defined('ABSPATH') || exit;
 

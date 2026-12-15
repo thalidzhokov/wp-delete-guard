@@ -1,10 +1,10 @@
 <?php
 
-namespace Delete_Guard\Tests\Functional;
+namespace TCDP\Tests\Functional;
 
-use Delete_Guard\Logger;
-use Delete_Guard\Settings;
-use Delete_Guard\Tests\Test_Case;
+use TCDP\Logger;
+use TCDP\Settings;
+use TCDP\Tests\Test_Case;
 
 defined('ABSPATH') || exit;
 
@@ -96,7 +96,7 @@ final class Guard_Flow_Test extends Test_Case {
 			'block_delete: trash logged'
 		);
 
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 		$result = wp_delete_post($post_id, true);
 		$this->assert_false((bool) $result, 'block_delete: editor permanent delete denied');
 		$this->assert_same('trash', get_post_status($post_id), 'block_delete: still in trash');
@@ -113,7 +113,7 @@ final class Guard_Flow_Test extends Test_Case {
 		$this->clear_logs_for_post($post_id);
 
 		wp_trash_post($post_id);
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 		$result = wp_delete_post($post_id, true);
 		$this->assert_not_null($result, 'block_delete: admin can permanently delete');
 		$this->assert_same(null, get_post($post_id), 'block_delete: admin deleted post');
@@ -130,7 +130,7 @@ final class Guard_Flow_Test extends Test_Case {
 		$this->clear_logs_for_post($post_id);
 
 		wp_trash_post($post_id);
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 		$result = wp_untrash_post($post_id);
 		$this->assert_not_null($result, 'restore: untrash succeeds');
 		$this->assert_not_null(

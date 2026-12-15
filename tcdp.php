@@ -27,8 +27,8 @@ require_once TCDP_DIR . 'includes/class-guard.php';
 require_once TCDP_DIR . 'includes/class-admin.php';
 require_once TCDP_DIR . 'includes/class-plugin.php';
 
-register_activation_hook(__FILE__, ['Delete_Guard\\Plugin', 'activate']);
+register_activation_hook(__FILE__, ['TCDP\\Plugin', 'activate']);
 
 add_action('plugins_loaded', static function (): void {
-	Delete_Guard\Plugin::instance()->init();
+	TCDP\Plugin::instance()->init();
 });

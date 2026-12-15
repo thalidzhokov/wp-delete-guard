@@ -1,10 +1,10 @@
 <?php
 
-namespace Delete_Guard\Tests\Functional;
+namespace TCDP\Tests\Functional;
 
-use Delete_Guard\Logger;
-use Delete_Guard\Settings;
-use Delete_Guard\Tests\Test_Case;
+use TCDP\Logger;
+use TCDP\Settings;
+use TCDP\Tests\Test_Case;
 
 defined('ABSPATH') || exit;
 
@@ -34,7 +34,7 @@ final class Logging_Test extends Test_Case {
 			$this->assert_true($log->created_at !== '', 'log: created_at stored');
 		}
 
-		\Delete_Guard\Plugin::instance()->guard()->clear_logged_keys();
+		\TCDP\Plugin::instance()->guard()->clear_logged_keys();
 		wp_delete_post($post_id, true);
 		$del = $this->find_log($post_id, Logger::ACTION_DELETE, Logger::STATUS_ALLOWED);
 		$this->assert_not_null($del, 'log-only: delete logged');

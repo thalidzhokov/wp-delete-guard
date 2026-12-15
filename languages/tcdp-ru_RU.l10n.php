@@ -2,7 +2,7 @@
 /**
  * Russian (ru_RU) translation for Thalidzhokov Content Deletion Policies.
  *
- * @package Delete_Guard
+ * @package TCDP
  */
 
 return [
@@ -12,6 +12,7 @@ return [
 	'x-domain' => 'thalidzhokov-content-deletion-policies',
 	'messages' => [
 		'Thalidzhokov Content Deletion Policies' => 'Thalidzhokov Content Deletion Policies',
+		'Deletion Policies' => 'Политики удаления',
 		'Per post type deletion policies: logging, trash blocking, and permanent delete protection.' => 'Политики удаления постов по типу: логирование, запрет корзины и полного удаления.',
 		'Settings saved.' => 'Настройки сохранены.',
 		'%d log entry deleted.' . "\0" . '%d log entries deleted.' =>

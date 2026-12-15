@@ -1,6 +1,6 @@
 <?php
 
-namespace Delete_Guard;
+namespace TCDP;
 
 defined('ABSPATH') || exit;
 
@@ -193,10 +193,10 @@ final class Guard {
 		}
 
 		$sendback = remove_query_arg(
-			['trashed', 'untrashed', 'deleted', 'locked', 'ids', 'delete_guard_blocked'],
+			['trashed', 'untrashed', 'deleted', 'locked', 'ids', 'tcdp_blocked'],
 			$sendback
 		);
-		$sendback = add_query_arg('delete_guard_blocked', $action, $sendback);
+		$sendback = add_query_arg('tcdp_blocked', $action, $sendback);
 
 		wp_safe_redirect($sendback);
 		exit;

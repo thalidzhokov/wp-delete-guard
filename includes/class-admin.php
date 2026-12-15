@@ -1,13 +1,13 @@
 <?php
 
-namespace Delete_Guard;
+namespace TCDP;
 
 defined('ABSPATH') || exit;
 
 final class Admin {
-	private const MENU_SLUG = 'delete-guard';
-	private const NONCE_SETTINGS = 'delete_guard_settings';
-	private const NONCE_PURGE = 'delete_guard_purge';
+	private const MENU_SLUG = 'tcdp';
+	private const NONCE_SETTINGS = 'tcdp_settings';
+	private const NONCE_PURGE = 'tcdp_purge';
 	private const SCRIPT_HANDLE = 'thalidzhokov-content-deletion-policies-admin';
 
 	public function init(): void {
@@ -41,19 +41,19 @@ final class Admin {
 	 * @return list<string>
 	 */
 	public function removable_query_args(array $args): array {
-		$args[] = 'delete_guard_blocked';
+		$args[] = 'tcdp_blocked';
 		$args[] = 'dg_saved';
 		return $args;
 	}
 
 	public function render_block_notice(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only notice flag from redirect.
-		if (!isset($_GET['delete_guard_blocked'])) {
+		if (!isset($_GET['tcdp_blocked'])) {
 			return;
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$action = sanitize_key(wp_unslash((string) $_GET['delete_guard_blocked']));
+		$action = sanitize_key(wp_unslash((string) $_GET['tcdp_blocked']));
 		if ($action === Logger::ACTION_DELETE) {
 			$message = __('Permanent deletion was blocked by Thalidzhokov Content Deletion Policies.', 'thalidzhokov-content-deletion-policies');
 		} elseif ($action === Logger::ACTION_TRASH) {
@@ -90,7 +90,7 @@ final class Admin {
 	public function register_menu(): void {
 		add_options_page(
 			__('Thalidzhokov Content Deletion Policies', 'thalidzhokov-content-deletion-policies'),
-			__('Thalidzhokov Content Deletion Policies', 'thalidzhokov-content-deletion-policies'),
+			__('Deletion Policies', 'thalidzhokov-content-deletion-policies'),
 			'manage_options',
 			self::MENU_SLUG,
 			[$this, 'render_page']
@@ -102,11 +102,11 @@ final class Admin {
 			return;
 		}
 
-		if (!isset($_POST['delete_guard_action'])) {
+		if (!isset($_POST['tcdp_action'])) {
 			return;
 		}
 
-		$action = sanitize_key((string) wp_unslash($_POST['delete_guard_action']));
+		$action = sanitize_key((string) wp_unslash($_POST['tcdp_action']));
 
 		if ($action === 'save_settings') {
 			check_admin_referer(self::NONCE_SETTINGS);
@@ -245,7 +245,7 @@ final class Admin {
 
 		echo '<form method="post">';
 		wp_nonce_field(self::NONCE_SETTINGS);
-		echo '<input type="hidden" name="delete_guard_action" value="save_settings" />';
+		echo '<input type="hidden" name="tcdp_action" value="save_settings" />';
 
 		echo '<table class="widefat striped">';
 		echo '<thead><tr>';
@@ -265,7 +265,7 @@ final class Admin {
 			echo '<br><code>' . esc_html($post_type) . '</code></td>';
 
 			echo '<td>';
-			printf('<select name="settings[%s][mode]" class="delete-guard-mode">', esc_attr($post_type));
+			printf('<select name="settings[%s][mode]" class="tcdp-mode">', esc_attr($post_type));
 			foreach ($this->mode_labels() as $value => $label) {
 				printf(
 					'<option value="%s"%s>%s</option>',
@@ -347,7 +347,7 @@ final class Admin {
 			. esc_attr__('Delete log entries older than 30 days?', 'thalidzhokov-content-deletion-policies')
 			. '">';
 		wp_nonce_field(self::NONCE_PURGE);
-		echo '<input type="hidden" name="delete_guard_action" value="purge_logs" />';
+		echo '<input type="hidden" name="tcdp_action" value="purge_logs" />';
 		submit_button(__('Delete logs older than 30 days', 'thalidzhokov-content-deletion-policies'), 'secondary', 'submit', false);
 		echo '</form>';
 

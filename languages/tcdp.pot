@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Thalidzhokov Content Deletion Policies 1.0.5\n"
-"Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-delete-guard\n"
+"Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-content-deletion-policies\n"
 "Language-Team: English\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
@@ -15,6 +15,9 @@ msgstr ""
 # Source language — strings are English in code. This file is a reference catalog.
 
 msgid "Thalidzhokov Content Deletion Policies"
+msgstr ""
+
+msgid "Deletion Policies"
 msgstr ""
 
 msgid "Per post type deletion policies: logging, trash blocking, and permanent delete protection."

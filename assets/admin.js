@@ -15,7 +15,7 @@
 		}
 	}
 
-	document.querySelectorAll(".delete-guard-mode").forEach(function (el) {
+	document.querySelectorAll(".tcdp-mode").forEach(function (el) {
 		el.addEventListener("change", function () {
 			syncRow(el);
 		});

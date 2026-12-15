@@ -1,6 +1,6 @@
 <?php
 
-namespace Delete_Guard;
+namespace TCDP;
 
 defined('ABSPATH') || exit;
 

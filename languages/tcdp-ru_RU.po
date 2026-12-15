@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Thalidzhokov Content Deletion Policies 1.0.5\n"
-"Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-delete-guard\n"
+"Report-Msgid-Bugs-To: https://github.com/thalidzhokov/wp-content-deletion-policies\n"
 "Last-Translator: Albert Thalidzhokov\n"
 "Language-Team: Russian\n"
 "Language: ru_RU\n"
@@ -15,6 +15,9 @@ msgstr ""
 
 msgid "Thalidzhokov Content Deletion Policies"
 msgstr "Thalidzhokov Content Deletion Policies"
+
+msgid "Deletion Policies"
+msgstr "Политики удаления"
 
 msgid "Per post type deletion policies: logging, trash blocking, and permanent delete protection."
 msgstr "Политики удаления постов по типу: логирование, запрет корзины и полного удаления."
