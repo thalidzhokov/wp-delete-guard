@@ -21,7 +21,7 @@ From the plugin root:
 php bin/build-zip.php
 ```
 
-Optional version override (default: `Version` from `delete-guard.php`):
+Optional version override (default: `Version` from `tcdp.php`):
 
 ```bash
 php bin/build-zip.php --version=1.0.2
@@ -60,7 +60,7 @@ Requires PHP with the `ZipArchive` extension.
 php bin/build-zip.php
 ```
 
-Версия вручную (по умолчанию берётся `Version` из `delete-guard.php`):
+Версия вручную (по умолчанию берётся `Version` из `tcdp.php`):
 
 ```bash
 php bin/build-zip.php --version=1.0.2

@@ -35,7 +35,7 @@ foreach ( $argv as $delete_guard_arg ) {
 }
 
 if ( $delete_guard_version === null || $delete_guard_version === '' ) {
-	$delete_guard_main = file_get_contents( $delete_guard_plugin_root . '/delete-guard.php' );
+	$delete_guard_main = file_get_contents( $delete_guard_plugin_root . '/tcdp.php' );
 	if ( $delete_guard_main === false || ! preg_match( '/^\s*\*\s*Version:\s*(.+)$/mi', $delete_guard_main, $delete_guard_m ) ) {
 		fwrite( STDERR, "Cannot detect plugin version.\n" );
 		exit( 1 );
