@@ -15,17 +15,17 @@
 
 defined('ABSPATH') || exit;
 
-define('DELETE_GUARD_VERSION', '1.0.5');
-define('DELETE_GUARD_FILE', __FILE__);
-define('DELETE_GUARD_DIR', plugin_dir_path(__FILE__));
-define('DELETE_GUARD_URL', plugin_dir_url(__FILE__));
+define('TCDP_VERSION', '1.0.5');
+define('TCDP_FILE', __FILE__);
+define('TCDP_DIR', plugin_dir_path(__FILE__));
+define('TCDP_URL', plugin_dir_url(__FILE__));
 
-require_once DELETE_GUARD_DIR . 'includes/class-settings.php';
-require_once DELETE_GUARD_DIR . 'includes/class-logger.php';
-require_once DELETE_GUARD_DIR . 'includes/class-policy.php';
-require_once DELETE_GUARD_DIR . 'includes/class-guard.php';
-require_once DELETE_GUARD_DIR . 'includes/class-admin.php';
-require_once DELETE_GUARD_DIR . 'includes/class-plugin.php';
+require_once TCDP_DIR . 'includes/class-settings.php';
+require_once TCDP_DIR . 'includes/class-logger.php';
+require_once TCDP_DIR . 'includes/class-policy.php';
+require_once TCDP_DIR . 'includes/class-guard.php';
+require_once TCDP_DIR . 'includes/class-admin.php';
+require_once TCDP_DIR . 'includes/class-plugin.php';
 
 register_activation_hook(__FILE__, ['Delete_Guard\\Plugin', 'activate']);
 

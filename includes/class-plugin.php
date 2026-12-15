@@ -32,21 +32,23 @@ final class Plugin {
 			$site_ids = get_sites(['fields' => 'ids', 'number' => 0]);
 			foreach ($site_ids as $site_id) {
 				switch_to_blog((int) $site_id);
-				Logger::create_table();
-				update_option('delete_guard_db_version', DELETE_GUARD_VERSION, false);
+				self::prepare_storage();
 				restore_current_blog();
 			}
 			return;
 		}
 
-		Logger::create_table();
-		update_option('delete_guard_db_version', DELETE_GUARD_VERSION, false);
+		self::prepare_storage();
 	}
 
 	public function init(): void {
-		if ((string) get_option('delete_guard_db_version', '') !== DELETE_GUARD_VERSION) {
+		// Before dbDelta: a normal load must rename the legacy table, or the first
+		// request creates an empty tcdp_log and leaves delete_guard_log behind.
+		self::migrate_legacy_storage();
+
+		if ((string) get_option('tcdp_db_version', '') !== TCDP_VERSION) {
 			Logger::create_table();
-			update_option('delete_guard_db_version', DELETE_GUARD_VERSION, false);
+			update_option('tcdp_db_version', TCDP_VERSION, false);
 		}
 
 		$this->guard->init();
@@ -69,8 +71,44 @@ final class Plugin {
 		}
 
 		switch_to_blog((int) $site->blog_id);
-		Logger::create_table();
-		update_option('delete_guard_db_version', DELETE_GUARD_VERSION, false);
+		self::prepare_storage();
 		restore_current_blog();
+	}
+
+	private static function prepare_storage(): void {
+		self::migrate_legacy_storage();
+		Logger::create_table();
+		update_option('tcdp_db_version', TCDP_VERSION, false);
+	}
+
+	private static function migrate_legacy_storage(): void {
+		$old_version = get_option('delete_guard_db_version', null);
+		$old_settings = get_option('delete_guard_settings', null);
+		if ($old_version === null && $old_settings === null && get_option('tcdp_db_version', null) !== null) {
+			return;
+		}
+
+		if (!Logger::migrate_legacy_table()) {
+			return;
+		}
+
+		self::move_option('delete_guard_settings', 'tcdp_settings');
+		self::move_option('delete_guard_db_version', 'tcdp_db_version');
+	}
+
+	private static function move_option(string $old, string $new): void {
+		if (get_option($new, null) !== null) {
+			return;
+		}
+
+		$value = get_option($old, null);
+		if ($value === null) {
+			return;
+		}
+
+		update_option($new, $value, false);
+		if (get_option($new, null) === $value) {
+			delete_option($old);
+		}
 	}
 }

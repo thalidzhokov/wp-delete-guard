@@ -61,7 +61,7 @@ In **Block permanent delete** mode you can allow or deny cleanup based on `EMPTY
 
 = Where is the log stored? =
 
-In the custom table `{prefix}delete_guard_log`. The **source** column stores user role(s) for interactive actions, or `cli` / `cron` / `rest` / `code`. Logs are kept indefinitely; you can purge entries older than 30 days from the Log tab.
+In the custom table `{prefix}tcdp_log`. The **source** column stores user role(s) for interactive actions, or `cli` / `cron` / `rest` / `code`. Logs are kept indefinitely; you can purge entries older than 30 days from the Log tab.
 
 = What happens when trash is blocked for an editor? =
 

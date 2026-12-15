@@ -15,7 +15,39 @@ final class Logger {
 	public static function table_name(): string {
 		global $wpdb;
 
-		return $wpdb->prefix . 'delete_guard_log';
+		return $wpdb->prefix . 'tcdp_log';
+	}
+
+	public static function migrate_legacy_table(): bool {
+		global $wpdb;
+
+		$old = $wpdb->prefix . 'delete_guard_log';
+		$new = self::table_name();
+		if ($old === $new || !self::table_exists($old)) {
+			return true;
+		}
+
+		if (self::table_exists($new)) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- own table, name is prefix plus a fixed suffix.
+			$rows = (int) $wpdb->get_var('SELECT COUNT(*) FROM `' . esc_sql($new) . '`');
+			if ($rows !== 0) {
+				return true;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter -- drop the empty table created before the legacy rename.
+			$wpdb->query('DROP TABLE `' . esc_sql($new) . '`');
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter -- rename our own legacy log table.
+		return $wpdb->query('RENAME TABLE `' . esc_sql($old) . '` TO `' . esc_sql($new) . '`') !== false;
+	}
+
+	private static function table_exists(string $table): bool {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$found = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table)));
+
+		return is_string($found) && strcasecmp($found, $table) === 0;
 	}
 
 	public static function create_table(): void {
@@ -123,8 +155,8 @@ final class Logger {
 			$params[] = $user_id;
 		}
 
-		$count_sql = "SELECT COUNT(*) FROM {$wpdb->prefix}delete_guard_log WHERE {$where}";
-		$list_sql = "SELECT * FROM {$wpdb->prefix}delete_guard_log WHERE {$where} ORDER BY id DESC LIMIT %d OFFSET %d";
+		$count_sql = "SELECT COUNT(*) FROM {$wpdb->prefix}tcdp_log WHERE {$where}";
+		$list_sql = "SELECT * FROM {$wpdb->prefix}tcdp_log WHERE {$where} ORDER BY id DESC LIMIT %d OFFSET %d";
 
 		if ($params) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where is built from fixed fragments + placeholders; values bound via prepare().
@@ -133,11 +165,11 @@ final class Logger {
 			$items = $wpdb->get_results($wpdb->prepare($list_sql, array_merge($params, [$per_page, $offset])));
 		} else {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- no user-supplied SQL; table from $wpdb->prefix.
-			$total = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}delete_guard_log WHERE 1=%d", 1));
+			$total = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}tcdp_log WHERE 1=%d", 1));
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$items = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT * FROM {$wpdb->prefix}delete_guard_log WHERE 1=%d ORDER BY id DESC LIMIT %d OFFSET %d",
+					"SELECT * FROM {$wpdb->prefix}tcdp_log WHERE 1=%d ORDER BY id DESC LIMIT %d OFFSET %d",
 					1,
 					$per_page,
 					$offset
@@ -163,7 +195,7 @@ final class Logger {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$deleted = $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->prefix}delete_guard_log WHERE created_at < %s",
+				"DELETE FROM {$wpdb->prefix}tcdp_log WHERE created_at < %s",
 				$cutoff_local
 			)
 		);

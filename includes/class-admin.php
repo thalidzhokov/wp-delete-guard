@@ -17,7 +17,7 @@ final class Admin {
 		add_action('admin_notices', [$this, 'render_block_notice']);
 		add_filter('removable_query_args', [$this, 'removable_query_args']);
 		add_filter(
-			'plugin_action_links_' . plugin_basename(DELETE_GUARD_FILE),
+			'plugin_action_links_' . plugin_basename(TCDP_FILE),
 			[$this, 'plugin_action_links']
 		);
 	}
@@ -29,9 +29,9 @@ final class Admin {
 
 		wp_enqueue_script(
 			self::SCRIPT_HANDLE,
-			plugins_url('assets/admin.js', DELETE_GUARD_FILE),
+			plugins_url('assets/admin.js', TCDP_FILE),
 			[],
-			DELETE_GUARD_VERSION,
+			TCDP_VERSION,
 			true
 		);
 	}

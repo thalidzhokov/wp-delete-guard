@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	// phpcs:enable
 }
 
-define( 'DELETE_GUARD_RUNNING_TESTS', true );
+define( 'TCDP_RUNNING_TESTS', true );
 
 $delete_guard_plugin_root = dirname( __DIR__ );
 

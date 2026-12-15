@@ -159,7 +159,7 @@ abstract class Test_Case {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- test helper; table name from Logger::table_name().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT * FROM {$wpdb->prefix}delete_guard_log WHERE post_id = %d ORDER BY id DESC LIMIT %d",
+				"SELECT * FROM {$wpdb->prefix}tcdp_log WHERE post_id = %d ORDER BY id DESC LIMIT %d",
 				$post_id,
 				$limit
 			)

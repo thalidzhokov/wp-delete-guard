@@ -5,7 +5,7 @@ namespace Delete_Guard;
 defined('ABSPATH') || exit;
 
 final class Settings {
-	public const OPTION_KEY = 'delete_guard_settings';
+	public const OPTION_KEY = 'tcdp_settings';
 
 	public const MODE_OFF = 'off';
 	public const MODE_LOG = 'log';
