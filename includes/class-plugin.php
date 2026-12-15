@@ -42,10 +42,6 @@ final class Plugin {
 	}
 
 	public function init(): void {
-		// Before dbDelta: a normal load must rename the legacy table, or the first
-		// request creates an empty tcdp_log and leaves delete_guard_log behind.
-		self::migrate_legacy_storage();
-
 		if ((string) get_option('tcdp_db_version', '') !== TCDP_VERSION) {
 			Logger::create_table();
 			update_option('tcdp_db_version', TCDP_VERSION, false);
@@ -76,15 +72,20 @@ final class Plugin {
 	}
 
 	private static function prepare_storage(): void {
+		$legacy = get_option('delete_guard_db_version', null) !== null
+			|| get_option('delete_guard_settings', null) !== null;
+
 		self::migrate_legacy_storage();
 		Logger::create_table();
 		update_option('tcdp_db_version', TCDP_VERSION, false);
+
+		if ($legacy) {
+			Logger::drop_legacy_table();
+		}
 	}
 
 	private static function migrate_legacy_storage(): void {
-		$old_version = get_option('delete_guard_db_version', null);
-		$old_settings = get_option('delete_guard_settings', null);
-		if ($old_version === null && $old_settings === null && get_option('tcdp_db_version', null) !== null) {
+		if (get_option('delete_guard_db_version', null) === null && get_option('delete_guard_settings', null) === null) {
 			return;
 		}
 
@@ -97,18 +98,18 @@ final class Plugin {
 	}
 
 	private static function move_option(string $old, string $new): void {
-		if (get_option($new, null) !== null) {
-			return;
-		}
-
 		$value = get_option($old, null);
 		if ($value === null) {
 			return;
 		}
 
-		update_option($new, $value, false);
-		if (get_option($new, null) === $value) {
-			delete_option($old);
+		if (get_option($new, null) === null) {
+			update_option($new, $value, false);
+			if (get_option($new, null) !== $value) {
+				return;
+			}
 		}
+
+		delete_option($old);
 	}
 }

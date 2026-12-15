@@ -41,6 +41,24 @@ final class Logger {
 		return $wpdb->query('RENAME TABLE `' . esc_sql($old) . '` TO `' . esc_sql($new) . '`') !== false;
 	}
 
+	public static function drop_legacy_table(): void {
+		global $wpdb;
+
+		$old = $wpdb->prefix . 'delete_guard_log';
+		if (!self::table_exists(self::table_name()) || !self::table_exists($old)) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- own legacy table.
+		$rows = (int) $wpdb->get_var('SELECT COUNT(*) FROM `' . esc_sql($old) . '`');
+		if ($rows !== 0) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter -- legacy log already migrated.
+		$wpdb->query('DROP TABLE `' . esc_sql($old) . '`');
+	}
+
 	private static function table_exists(string $table): bool {
 		global $wpdb;
 
